@@ -1,0 +1,72 @@
+<div class="app-container">
+  <!-- Header -->
+  <h1 class="app-title">📒 My Notes</h1>
+
+  <!-- Add Note Section -->
+  <div class="note-form">
+    <input type="text" placeholder="Enter Title..." [(ngModel)]="title" class="input title-input" />
+    <textarea
+      placeholder="Write your note..."
+      [(ngModel)]="content"
+      class="input content-input"
+    ></textarea>
+
+    <!-- Category Dropdown -->
+    <label> <input type="checkbox" (change)="toggleCategory('Collage', $event)" /> Collage </label>
+    <label> <input type="checkbox" (change)="toggleCategory('Work', $event)" /> Work </label>
+    <label>
+      <input type="checkbox" (change)="toggleCategory('Personal', $event)" /> Personal
+    </label>
+    <label> <input type="checkbox" (change)="toggleCategory('Ideas', $event)" /> Ideas </label>
+
+    <p>Selected categories: {{ selectCategory | json }}</p>
+
+    <button (click)="updateId ? update() : addnote()" class="btn primary-btn">
+      {{ updateId ? 'Update Note' : 'Add Note' }}
+    </button>
+  </div>
+
+  <!-- Controls (Search, Filter, Sort) -->
+  <div class="controls">
+    <input
+      type="text"
+      [(ngModel)]="searchedNote"
+      (input)="searchNotes()"
+      placeholder="🔍 Search notes..."
+      class="input search-input"
+    />
+
+    <button (click)="sortByCreatedDateAt()" class="btn">Sort by Date</button>
+    <button (click)="sortByImp()" class="btn">Sort by Important</button>
+    <button (click)="sortbyCategory()" class="btn">Filter by Category</button>
+    <button (click)="showAll()" class="btn">Show All</button>
+  </div>
+
+  <!-- Notes List -->
+  <div class="notes-list">
+    @for (note of filterListNote; track note) {
+    <div class="note-card">
+      <div class="note-header">
+        <h3 class="note-title">{{ note.newTitle }}</h3>
+        @if (note.imp) {
+        <span class="star">⭐</span>
+        }
+      </div>
+
+      <div class="note-content" [innerHTML]="note.markdownContent"></div>
+      <p class="note-meta">📂 {{ note.selectedCat | json }}</p>
+      <p class="note-meta">🕒 Created: {{ note.CreatedAt | date : 'short' }}</p>
+      <p class="note-meta">✏️ Updated: {{ note.UpdatedAt | date : 'short' }}</p>
+
+      <!-- Actions -->
+      <div class="note-actions">
+        <button (click)="startUpdating(note.id)" class="btn edit-btn">✏️ Edit</button>
+        <button (click)="deleteByID(note.id)" class="btn delete-btn">🗑 Delete</button>
+        <button (click)="toggleBetween(note.id)" class="btn">
+          {{ note.imp ? 'Unmark Important' : 'Mark Important' }}
+        </button>
+      </div>
+    </div>
+    }
+  </div>
+</div>
